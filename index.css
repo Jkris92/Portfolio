@@ -4,6 +4,18 @@
 	box-sizing: border-box;
 }
 
+:root{
+	--page--gutter: 140px;
+}
+
+@media (max-width: 1024px) {
+	:root { --page--gutter: 48px }
+}
+
+@media (max-width: 768px) {
+	:root { --page--gutter: 20px }
+}
+
 @font-face{
 	font-family: "Akira";
 	src: url("./fonts/Akira Expanded Demo.otf");
@@ -326,9 +338,8 @@ content: "";
 }
 
 .stats-carousel{
-	max-width: 1312px;
-	margin-top: 80px;
-	margin: auto;
+	width: 100%;
+	padding: 24px var(--page--gutter) 0;
 }
 
 .stats-container{
@@ -384,12 +395,12 @@ content: "";
 	width: 100%;
 	background-color: #101010;
 	color: #FFFFFF;
-	padding: 88px 60px;
+	padding: 88px var(--page--gutter);
 }
 
 .projects-container{
 	max-width: none;
-	margin: 80px;
+	margin: 0 0 80px;
 }
 
 .projects-header{
@@ -759,16 +770,17 @@ content: "";
 }
 
 .newsletter-input{
-	flex: 1;
-	height: 40px;
-	padding: 0 14px;
-	border-radius: 6px;
-	border: none;
-	background-color: #FFFFFF;
-	color: #101010;
-	font-family: "Poppins", Sans-serif;
-	font-size: 12px;
-	outline: none;
+    flex: 1;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 16px;
+    border-radius: 6px;
+    border: none;
+    background-color: #FFFFFF;
+    color: #101010;
+    font-family: "Poppins", Sans-serif;
+    font-size: 13px;
+    outline: none;
 }
 
 .newsletter-input::placeholder{
@@ -1032,7 +1044,6 @@ content: "";
 		border-right: none;
 	}
 
-	.projects-section,
 	.contacts-section,
 	.footer-section{
 		padding-left: 48px;
@@ -1191,7 +1202,7 @@ content: "";
 	}
 
 	.projects-section {
-		padding: 64px 20px 36px 20px;
+		padding: 64px var(--page--gutter) 36px;
 	}
 
 	.projects-container{
@@ -1278,5 +1289,9 @@ content: "";
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 10px;
+	}
+
+	.stats-carousel {
+		padding-top: 8px;
 	}
 }
